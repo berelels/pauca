@@ -27,6 +27,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.bundleOf
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
@@ -41,6 +42,7 @@ import app.pauca.helper.Language
 import app.pauca.helper.LiteImport
 import app.pauca.helper.OlDialog
 import app.pauca.helper.PauseRequest
+import app.pauca.helper.RatePrompt
 import app.pauca.helper.hasBeenHours
 import app.pauca.helper.isDefaultLauncher
 import app.pauca.helper.isEinkDisplay
@@ -81,6 +83,10 @@ class MainActivity : AppCompatActivity() {
     /** O tema desenhado agora; com o tema automático, muda quando a hora vira. */
     private var shownPaletteId = ""
     private val themeCheck = Runnable { checkAutoTheme() }
+    private val askReview = Runnable {
+        if (welcomeView == null && pauseView == null && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+            RatePrompt.askInApp(this)
+    }
 
     override fun attachBaseContext(context: Context) {
         // Antes de tudo: se as últimas aberturas fecharam sozinhas, os ajustes de texto voltam ao padrão
@@ -198,6 +204,9 @@ class MainActivity : AppCompatActivity() {
         // pessoa já tenha aberto outro app (quem fecha em loop cai logo no primeiro desenho)
         stableHandler.removeCallbacks(markStable)
         stableHandler.postDelayed(markStable, CrashGuard.STABLE_MS)
+        // Uma semana depois de instalar, a avaliação da Play aparece uma vez, sem cobrir a volta para casa
+        window.decorView.removeCallbacks(askReview)
+        window.decorView.postDelayed(askReview, 1500)
         checkAutoTheme()
     }
 

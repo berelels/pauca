@@ -268,6 +268,11 @@ class Prefs(context: Context) {
         get() = long("RATING_NEXT_AT", 0L)
         set(value) = put("RATING_NEXT_AT", value)
 
+    /** A janela de estrelas da Play já foi pedida uma vez na tela inicial. */
+    var inAppReviewAsked: Boolean
+        get() = bool("IN_APP_REVIEW_ASKED", false)
+        set(value) = put("IN_APP_REVIEW_ASKED", value)
+
     /** Volta fonte, peso e tamanho dos apps e do relógio ao padrão. */
     fun resetText() = prefs.edit(commit = true) {
         listOf("APP_FONT", "APP_WEIGHT", "APP_TEXT_SIZE", "CLOCK_FONT", "CLOCK_WEIGHT", "CLOCK_SIZE", "TEXT_SIZE_SCALE")

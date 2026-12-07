@@ -1,9 +1,11 @@
 package app.pauca.helper
 
+import android.app.Activity
 import android.content.Context
 import app.pauca.BuildConfig
 import app.pauca.R
 import app.pauca.data.Prefs
+import com.google.android.play.core.review.ReviewManagerFactory
 
 /**
  * Pedido de avaliação na Play Store, no máximo uma vez por semana e nunca na primeira semana.
@@ -42,6 +44,24 @@ object RatePrompt {
     fun rate(context: Context) {
         markDone(context)
         Edition.openStore(context, BuildConfig.APPLICATION_ID.removeSuffix(".debug"))
+    }
+
+    /**
+     * Uma vez só, na tela inicial, fora do modo foco: a janela de estrelas da própria Play, sem
+     * sair do app. A Play decide se mostra e não conta se a pessoa avaliou; por isso o pedido dos
+     * ajustes continua, uma semana depois.
+     */
+    fun askInApp(activity: Activity) {
+        val prefs = Prefs(activity)
+        if (prefs.inAppReviewAsked || prefs.focusActive || !isDue(activity)) return
+        val manager = ReviewManagerFactory.create(activity)
+        manager.requestReviewFlow().addOnCompleteListener { request ->
+            // Sem a Play Store (ou sem resposta dela) tenta de novo na próxima volta à tela inicial
+            if (!request.isSuccessful || activity.isFinishing || prefs.inAppReviewAsked) return@addOnCompleteListener
+            prefs.inAppReviewAsked = true
+            snooze(activity)
+            manager.launchReviewFlow(activity, request.result)
+        }
     }
 
     /** Lite: a janela. Já conta como vista ao abrir, então fechar no X espera uma semana. */

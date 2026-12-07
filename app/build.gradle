@@ -102,5 +102,9 @@ dependencies {
     //Material dependency
     implementation libs.material
 
+    // Janela de avaliação da Play (RatePrompt). Fala só com o app da Play Store, sem internet;
+    // uma versão para o F-Droid precisa ficar sem ela, que não é código aberto
+    implementation libs.play.review
+
     testImplementation libs.junit
 }

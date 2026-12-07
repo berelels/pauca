@@ -51,9 +51,12 @@ import app.pauca.helper.showLauncherSelector
 import app.pauca.helper.showMessageDialog
 import app.pauca.helper.showToast
 import app.pauca.ui.PauseView
+import app.pauca.ui.WelcomeView
 import app.pauca.ui.Wallpaper
 import app.pauca.ui.forScreens
 import java.util.Locale
+
+private const val WELCOME_PAGE = "welcome_page"
 
 class MainActivity : AppCompatActivity() {
 
@@ -65,6 +68,7 @@ class MainActivity : AppCompatActivity() {
     private var launcherAppsCallback: LauncherApps.Callback? = null
     private var messageDialog: OlDialog? = null
     private var pauseView: PauseView? = null
+    private var welcomeView: WelcomeView? = null
 
     /**
      * Uma tela abriu outro app de propósito (ex.: o seletor de fotos) e espera a resposta:
@@ -109,6 +113,11 @@ class MainActivity : AppCompatActivity() {
 
         val onBackPressedCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                // Voltar nas boas-vindas: página anterior, ou fecha na primeira
+                welcomeView?.let {
+                    if (!it.back()) closeWelcome()
+                    return
+                }
                 // Voltar na pausa é "Voltar" mesmo
                 if (pauseView != null) {
                     closePause()
@@ -127,7 +136,10 @@ class MainActivity : AppCompatActivity() {
             prefs.firstOpen = false
             prefs.firstOpenTime = System.currentTimeMillis()
             viewModel.setDefaultClockApp()
-            viewModel.resetLauncherLiveData.call()
+            showWelcome()
+        } else {
+            // No primeiro uso o app se recria logo (limpeza de cache); as boas-vindas voltam na mesma página
+            savedInstanceState?.getInt(WELCOME_PAGE, -1)?.takeIf { it >= 0 }?.let { showWelcome(it) }
         }
 
         initObservers(viewModel)
@@ -323,6 +335,32 @@ class MainActivity : AppCompatActivity() {
         findViewById<ViewGroup>(android.R.id.content).addView(
             view, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         )
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        welcomeView?.let { outState.putInt(WELCOME_PAGE, it.page) }
+    }
+
+    private fun showWelcome(page: Int = 0) {
+        val view = WelcomeView(
+            this, prefs.palette.forScreens,
+            onSetHome = {
+                closeWelcome()
+                viewModel.resetLauncherLiveData.call()
+            },
+            onSkip = { closeWelcome() },
+        )
+        welcomeView = view
+        if (page > 0) view.show(page)
+        findViewById<ViewGroup>(android.R.id.content).addView(
+            view, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        )
+    }
+
+    private fun closeWelcome() {
+        welcomeView?.dismiss()
+        welcomeView = null
     }
 
     private fun closePause() {

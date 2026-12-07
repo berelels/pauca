@@ -446,4 +446,13 @@
     <string name="weather_city_error">Could not search. Check your connection.</string>
     <string name="about_privacy">Pauca collects no data. It only uses the internet for the weather, if you turn it on, sending just the city you chose. Everything else stays on your phone.</string>
     <string name="full_message">Pauca Lite is the free version. Pauca, the full version, adds focus mode, pause to breathe, weather on the home screen, unlimited profiles, more themes and colors (your own wallpaper too), fonts and alignment, and buttons you can hide. It\'s a one-time purchase, with no subscription.\n\nYour cards and settings come with you.</string>
+    <string name="welcome_title_1">Your apps become words</string>
+    <string name="welcome_body_1">%1$s swaps your Android home screen for a calm list of text. No icons, no red badges.</string>
+    <string name="welcome_title_2">Group, swipe, done</string>
+    <string name="welcome_body_2">Put your apps in cards with the names you choose. Swipe up for every app, down for notifications.</string>
+    <string name="welcome_title_3">Make it your home screen</string>
+    <string name="welcome_body_3">Android will ask which home screen to use: pick %1$s. To go back anytime: Settings › Apps › Default apps › Home app.</string>
+    <string name="welcome_next">Continue</string>
+    <string name="welcome_set_home">Set as home screen</string>
+    <string name="welcome_not_now">Not now</string>
 </resources>

@@ -430,4 +430,13 @@
     <string name="weather_city_error">Suche nicht möglich. Prüfe deine Verbindung.</string>
     <string name="about_privacy">Pauca sammelt keine Daten. Es nutzt das Internet nur für das Wetter, wenn du es einschaltest, und sendet dabei nur die Stadt, die du gewählt hast. Alles andere bleibt auf deinem Handy.</string>
     <string name="full_message">Pauca Lite ist die kostenlose Version. Pauca, die Vollversion, bringt Fokusmodus, Atempause, Wetter auf dem Startbildschirm, unbegrenzte Profile, mehr Designs und Farben (auch dein eigenes Hintergrundbild), Schriften und Ausrichtung sowie ausblendbare Schaltflächen. Einmalkauf, ohne Abo.\n\nDeine Karten und Einstellungen kommen mit.</string>
+    <string name="welcome_title_1">Aus deinen Apps werden Wörter</string>
+    <string name="welcome_body_1">%1$s ersetzt den Android-Startbildschirm durch eine ruhige Textliste. Keine Symbole, keine roten Punkte.</string>
+    <string name="welcome_title_2">Gruppieren, wischen, fertig</string>
+    <string name="welcome_body_2">Leg deine Apps in Karten mit selbst gewählten Namen ab. Nach oben wischen zeigt alle Apps, nach unten die Benachrichtigungen.</string>
+    <string name="welcome_title_3">Mach es zu deinem Startbildschirm</string>
+    <string name="welcome_body_3">Android fragt, welchen Startbildschirm du verwenden möchtest: Wähle %1$s. Zurück geht es jederzeit unter Einstellungen › Apps › Standard-Apps › Start-App.</string>
+    <string name="welcome_next">Weiter</string>
+    <string name="welcome_set_home">Als Startbildschirm festlegen</string>
+    <string name="welcome_not_now">Jetzt nicht</string>
 </resources>

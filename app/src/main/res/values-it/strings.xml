@@ -436,4 +436,13 @@
     <string name="weather_city_error">Impossibile cercare. Controlla la connessione.</string>
     <string name="about_privacy">Pauca non raccoglie alcun dato. Usa internet solo per il meteo, se lo attivi, inviando soltanto la città che hai scelto. Tutto il resto resta sul tuo telefono.</string>
     <string name="full_message">Pauca Lite è la versione gratuita. Pauca, la versione completa, aggiunge la modalità concentrazione, la pausa per respirare, il meteo nella schermata Home, profili illimitati, più temi e colori (anche il tuo sfondo), caratteri e allineamento, e pulsanti che puoi nascondere. Acquisto una tantum, senza abbonamento.\n\nLe tue schede e impostazioni vengono con te.</string>
+    <string name="welcome_title_1">Le tue app diventano parole</string>
+    <string name="welcome_body_1">%1$s sostituisce la schermata Home di Android con un elenco di testo tranquillo. Niente icone, niente badge rossi.</string>
+    <string name="welcome_title_2">Raggruppa, scorri, fatto</string>
+    <string name="welcome_body_2">Metti le tue app in schede con i nomi che scegli tu. Scorri verso l\'alto per tutte le app, verso il basso per le notifiche.</string>
+    <string name="welcome_title_3">Rendila la tua schermata Home</string>
+    <string name="welcome_body_3">Android ti chiederà quale schermata Home usare: scegli %1$s. Per tornare indietro in qualsiasi momento: Impostazioni › App › App predefinite › App Home.</string>
+    <string name="welcome_next">Continua</string>
+    <string name="welcome_set_home">Imposta come schermata Home</string>
+    <string name="welcome_not_now">Non ora</string>
 </resources>

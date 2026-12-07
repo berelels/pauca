@@ -430,4 +430,13 @@
     <string name="weather_city_error">Ezin izan da bilatu. Egiaztatu konexioa.</string>
     <string name="about_privacy">Pauca-k ez du daturik biltzen. Internet eguraldirako bakarrik erabiltzen du, aktibatzen baduzu, eta aukeratu duzun hiria bakarrik bidaltzen du. Gainerako guztia zure telefonoan geratzen da.</string>
     <string name="full_message">Pauca Lite doako bertsioa da. Pauca-k, bertsio osoak, kontzentrazio modua, arnasa hartzeko etenaldia, hasierako pantailako eguraldia, muga gabeko profilak, gai eta kolore gehiago (zure horma-papera ere bai), letra-tipoak eta lerrokatzea, eta ezkuta ditzakezun botoiak gehitzen ditu. Ordainketa bakarra da, harpidetzarik gabe.\n\nZure txartelak eta ezarpenak zurekin datoz.</string>
+    <string name="welcome_title_1">Zure aplikazioak hitz bihurtzen dira</string>
+    <string name="welcome_body_1">%1$s(e)k Androiden hasierako pantaila testu-zerrenda lasai batekin ordezkatzen du. Ikonorik gabe, ez eta ikur gorririk ere.</string>
+    <string name="welcome_title_2">Taldekatu, irristatu, listo</string>
+    <string name="welcome_body_2">Jarri aplikazioak zuk aukeratutako izenak dituzten txartelen barruan. Irristatu gora aplikazio guztiak ikusteko, eta behera jakinarazpenak ikusteko.</string>
+    <string name="welcome_title_3">Egin zure hasierako pantaila</string>
+    <string name="welcome_body_3">Androidek galdetuko dizu zer hasierako pantaila erabili nahi duzun: aukeratu %1$s. Noiznahi atzera egiteko: Ezarpenak › Aplikazioak › Aplikazio lehenetsiak › Hasierako aplikazioa.</string>
+    <string name="welcome_next">Jarraitu</string>
+    <string name="welcome_set_home">Ezarri hasierako pantaila gisa</string>
+    <string name="welcome_not_now">Orain ez</string>
 </resources>

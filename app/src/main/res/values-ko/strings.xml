@@ -424,4 +424,13 @@
     <string name="weather_city_error">검색할 수 없습니다. 연결을 확인하세요.</string>
     <string name="about_privacy">Pauca는 데이터를 수집하지 않습니다. 날씨를 켠 경우에만 인터넷을 쓰며, 선택한 도시만 보냅니다. 나머지는 모두 휴대폰 안에 남습니다.</string>
     <string name="full_message">Pauca Lite는 무료 버전입니다. 정식 버전인 Pauca에는 집중 모드, 숨 고르기, 홈 화면 날씨, 무제한 프로필, 더 많은 테마와 색상(내 배경화면 포함), 글꼴과 정렬, 숨길 수 있는 버튼이 더해집니다. 한 번만 결제하며 구독이 없습니다.\n\n카드와 설정은 그대로 옮겨집니다.</string>
+    <string name="welcome_title_1">앱이 글자가 됩니다</string>
+    <string name="welcome_body_1">%1$s는 Android 홈 화면을 차분한 텍스트 목록으로 바꿔 줍니다. 아이콘도, 빨간 배지도 없습니다.</string>
+    <string name="welcome_title_2">묶고, 스와이프하면 끝</string>
+    <string name="welcome_body_2">앱을 원하는 이름의 카드에 담아 보세요. 위로 스와이프하면 모든 앱, 아래로 스와이프하면 알림이 나옵니다.</string>
+    <string name="welcome_title_3">홈 화면으로 설정하기</string>
+    <string name="welcome_body_3">Android에서 사용할 홈 앱을 물어보면 %1$s를 선택하세요. 언제든 되돌리려면 설정 › 앱 › 기본 앱 › 홈 앱으로 가세요.</string>
+    <string name="welcome_next">계속</string>
+    <string name="welcome_set_home">홈 화면으로 설정</string>
+    <string name="welcome_not_now">나중에</string>
 </resources>

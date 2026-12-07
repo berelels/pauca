@@ -436,4 +436,13 @@
     <string name="weather_city_error">No s\'ha pogut cercar. Revisa la connexió.</string>
     <string name="about_privacy">Pauca no recull cap dada. Només fa servir internet per al temps, si l\'actives, enviant únicament la ciutat que has triat. Tota la resta es queda al teu telèfon.</string>
     <string name="full_message">Pauca Lite és la versió gratuïta. Pauca, la versió completa, afegeix el mode concentració, la pausa per respirar, el temps a la pantalla d\'inici, perfils il·limitats, més temes i colors (també el teu propi fons de pantalla), tipus de lletra i alineació, i botons que pots amagar. És una compra única, sense subscripció.\n\nLes teves targetes i la configuració t\'acompanyen.</string>
+    <string name="welcome_title_1">Les teves aplicacions es converteixen en paraules</string>
+    <string name="welcome_body_1">%1$s substitueix la pantalla d\'inici d\'Android per una llista de text tranquil·la. Sense icones, sense bombolles vermelles.</string>
+    <string name="welcome_title_2">Agrupa, llisca, fet</string>
+    <string name="welcome_body_2">Posa les aplicacions en targetes amb els noms que triïs. Llisca cap amunt per veure-les totes i cap avall per a les notificacions.</string>
+    <string name="welcome_title_3">Fes-la la teva pantalla d\'inici</string>
+    <string name="welcome_body_3">Android et preguntarà quina pantalla d\'inici vols utilitzar: tria %1$s. Per tornar enrere quan vulguis: Configuració › Aplicacions › Aplicacions predeterminades › Aplicació d\'inici.</string>
+    <string name="welcome_next">Continua</string>
+    <string name="welcome_set_home">Defineix com a pantalla d\'inici</string>
+    <string name="welcome_not_now">Ara no</string>
 </resources>

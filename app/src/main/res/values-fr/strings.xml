@@ -436,4 +436,13 @@
     <string name="weather_city_error">Recherche impossible. Vérifiez votre connexion.</string>
     <string name="about_privacy">Pauca ne collecte aucune donnée. Il n\'utilise Internet que pour la météo, si vous l\'activez, en envoyant seulement la ville que vous avez choisie. Tout le reste reste sur votre téléphone.</string>
     <string name="full_message">Pauca Lite est la version gratuite. Pauca, la version complète, ajoute le mode concentration, la pause pour respirer, la météo sur l\'écran d\'accueil, des profils illimités, plus de thèmes et de couleurs (votre propre fond d\'écran aussi), des polices et l\'alignement, et des boutons que vous pouvez masquer. C\'est un achat unique, sans abonnement.\n\nVos cartes et paramètres vous suivent.</string>
+    <string name="welcome_title_1">Vos applis deviennent des mots</string>
+    <string name="welcome_body_1">%1$s remplace l\'écran d\'accueil d\'Android par une liste de texte apaisante. Pas d\'icônes, pas de pastilles rouges.</string>
+    <string name="welcome_title_2">Regroupez, glissez, c\'est fait</string>
+    <string name="welcome_body_2">Rangez vos applis dans des cartes aux noms de votre choix. Balayez vers le haut pour toutes les applis, vers le bas pour les notifications.</string>
+    <string name="welcome_title_3">Faites-en votre écran d\'accueil</string>
+    <string name="welcome_body_3">Android va vous demander quel écran d\'accueil utiliser : choisissez %1$s. Pour revenir en arrière à tout moment : Paramètres › Applications › Applications par défaut › Appli d\'accueil.</string>
+    <string name="welcome_next">Continuer</string>
+    <string name="welcome_set_home">Définir comme écran d\'accueil</string>
+    <string name="welcome_not_now">Pas maintenant</string>
 </resources>

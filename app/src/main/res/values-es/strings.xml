@@ -448,4 +448,13 @@
     <string name="weather_city_error">No se pudo buscar. Revisa la conexión.</string>
     <string name="about_privacy">Pauca no recopila ningún dato. Solo usa internet para el tiempo, si lo activas, enviando únicamente la ciudad que elegiste. Todo lo demás se queda en tu teléfono.</string>
     <string name="full_message">Pauca Lite es la versión gratuita. Pauca, la versión completa, tiene modo concentración, pausa para respirar, el tiempo en la pantalla de inicio, perfiles ilimitados, más temas y colores (incluido tu fondo de pantalla), fuentes y alineación, y botones que se pueden ocultar. Es un pago único, sin suscripción.\n\nTus tarjetas y ajustes vienen contigo.</string>
+    <string name="welcome_title_1">Tus apps se vuelven palabras</string>
+    <string name="welcome_body_1">%1$s cambia la pantalla de inicio de Android por una lista tranquila de texto. Sin iconos, sin globos rojos.</string>
+    <string name="welcome_title_2">Agrupa, desliza, listo</string>
+    <string name="welcome_body_2">Pon tus apps en tarjetas con los nombres que elijas. Desliza hacia arriba para ver todas las apps y hacia abajo para ver las notificaciones.</string>
+    <string name="welcome_title_3">Haz que sea tu pantalla de inicio</string>
+    <string name="welcome_body_3">Android te preguntará qué pantalla de inicio usar: elige %1$s. Para volver cuando quieras: Ajustes › Aplicaciones › Aplicaciones predeterminadas › App de inicio.</string>
+    <string name="welcome_next">Continuar</string>
+    <string name="welcome_set_home">Establecer como pantalla de inicio</string>
+    <string name="welcome_not_now">Ahora no</string>
 </resources>

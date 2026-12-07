@@ -448,4 +448,13 @@
     <string name="weather_city_error">Não foi possível buscar. Confira a conexão.</string>
     <string name="about_privacy">O Pauca não coleta nenhum dado. Ele só usa a internet para o tempo, se você ligar, enviando apenas a cidade que você escolheu. Tudo o mais fica no seu celular.</string>
     <string name="full_message">O Pauca Lite é a versão gratuita. O Pauca, a versão completa, tem modo foco, pausa para respirar, o tempo na tela inicial, perfis ilimitados, mais temas e cores (inclusive o seu papel de parede), fontes e alinhamento, e botões que dá para ocultar. É uma compra única, sem assinatura.\n\nSeus cartões e ajustes vão junto.</string>
+    <string name="welcome_title_1">Seus apps viram palavras</string>
+    <string name="welcome_body_1">O %1$s troca a tela inicial do Android por uma lista calma de texto. Sem ícones, sem bolinhas vermelhas.</string>
+    <string name="welcome_title_2">Agrupe, deslize, pronto</string>
+    <string name="welcome_body_2">Coloque seus apps em cartões com os nomes que você escolher. Deslize para cima para ver todos os apps e para baixo para ver as notificações.</string>
+    <string name="welcome_title_3">Defina como tela inicial</string>
+    <string name="welcome_body_3">O Android vai perguntar qual tela inicial usar: escolha o %1$s. Para voltar quando quiser: Configurações › Apps › Apps padrão › App de tela inicial.</string>
+    <string name="welcome_next">Continuar</string>
+    <string name="welcome_set_home">Definir como tela inicial</string>
+    <string name="welcome_not_now">Agora não</string>
 </resources>

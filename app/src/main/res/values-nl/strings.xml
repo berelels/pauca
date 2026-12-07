@@ -430,4 +430,13 @@
     <string name="weather_city_error">Zoeken mislukt. Controleer je verbinding.</string>
     <string name="about_privacy">Pauca verzamelt geen gegevens. Het gebruikt internet alleen voor het weer, als je dat aanzet, en stuurt alleen de plaats die je hebt gekozen. Al het andere blijft op je telefoon.</string>
     <string name="full_message">Pauca Lite is de gratis versie. Pauca, de volledige versie, voegt focusmodus, een pauze om adem te halen, weer op het startscherm, onbeperkt veel profielen, meer thema\'s en kleuren (ook je eigen achtergrond), lettertypen en uitlijning, en knoppen die je kunt verbergen toe. Eenmalige aankoop, zonder abonnement.\n\nJe kaarten en instellingen gaan mee.</string>
+    <string name="welcome_title_1">Je apps worden woorden</string>
+    <string name="welcome_body_1">%1$s vervangt het Android-startscherm door een rustige lijst met tekst. Geen pictogrammen, geen rode bolletjes.</string>
+    <string name="welcome_title_2">Groeperen, vegen, klaar</string>
+    <string name="welcome_body_2">Zet je apps in kaarten met namen die je zelf kiest. Veeg omhoog voor alle apps, omlaag voor meldingen.</string>
+    <string name="welcome_title_3">Maak er je startscherm van</string>
+    <string name="welcome_body_3">Android vraagt welk startscherm je wilt gebruiken: kies %1$s. Wil je terug, dan kan dat altijd via Instellingen › Apps › Standaard-apps › Startscherm-app.</string>
+    <string name="welcome_next">Doorgaan</string>
+    <string name="welcome_set_home">Instellen als startscherm</string>
+    <string name="welcome_not_now">Niet nu</string>
 </resources>

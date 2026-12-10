@@ -15,7 +15,9 @@ import app.pauca.data.Prefs
 
 /** Notificação "quer adicionar este app à pausa?" e os dois botões dela. */
 object PauseSuggestion {
-    private const val CHANNEL = "pause_suggestions"
+    // Canal novo: o Android não deixa subir a importância de um canal que já existe
+    private const val CHANNEL = "pause_suggestions_v2"
+    private const val OLD_CHANNEL = "pause_suggestions"
     const val ACTION_ADD = "app.pauca.PAUSE_SUGGEST_ADD"
     const val ACTION_NEVER = "app.pauca.PAUSE_SUGGEST_NEVER"
     const val EXTRA_PKG = "pkg"
@@ -25,12 +27,13 @@ object PauseSuggestion {
         // Sem a permissão (Android 13+) ou com as notificações desligadas: não avisa
         if (!manager.areNotificationsEnabled()) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(CHANNEL, context.getString(R.string.pause_suggest_channel), NotificationManager.IMPORTANCE_LOW)
-            context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+            val system = context.getSystemService(NotificationManager::class.java)
+            system.deleteNotificationChannel(OLD_CHANNEL)
+            system.createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.pause_suggest_channel), NotificationManager.IMPORTANCE_DEFAULT))
         }
         val text = TextUtils.expandTemplate(context.getText(R.string.pause_suggest_message), label, count.toString())
         val notification = NotificationCompat.Builder(context, CHANNEL)
-            .setSmallIcon(R.drawable.ic_moon)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.pause_title))
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))

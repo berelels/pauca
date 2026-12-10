@@ -16,7 +16,8 @@ import com.google.android.play.core.review.ReviewManagerFactory
  */
 object RatePrompt {
 
-    private const val WEEK = 7L * 24 * 60 * 60 * 1000
+    private const val DAY = 24L * 60 * 60 * 1000
+    private const val WEEK = 7 * DAY
 
     fun isDue(context: Context): Boolean {
         val prefs = Prefs(context)
@@ -54,11 +55,13 @@ object RatePrompt {
     fun askInApp(activity: Activity) {
         val prefs = Prefs(activity)
         if (prefs.inAppReviewAsked || prefs.focusActive || !isDue(activity)) return
+        if (System.currentTimeMillis() - prefs.lastPromptAt < DAY) return
         val manager = ReviewManagerFactory.create(activity)
         manager.requestReviewFlow().addOnCompleteListener { request ->
             // Sem a Play Store (ou sem resposta dela) tenta de novo na próxima volta à tela inicial
             if (!request.isSuccessful || activity.isFinishing || prefs.inAppReviewAsked) return@addOnCompleteListener
             prefs.inAppReviewAsked = true
+            prefs.lastPromptAt = System.currentTimeMillis()
             snooze(activity)
             manager.launchReviewFlow(activity, request.result)
         }

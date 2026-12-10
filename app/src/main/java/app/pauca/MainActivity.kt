@@ -38,10 +38,12 @@ import app.pauca.data.ThemeSchedule
 import app.pauca.databinding.ActivityMainBinding
 import app.pauca.focus.FocusManager
 import app.pauca.helper.CrashGuard
+import app.pauca.helper.Edition
 import app.pauca.helper.Language
 import app.pauca.helper.LiteImport
 import app.pauca.helper.OlDialog
 import app.pauca.helper.PauseRequest
+import app.pauca.helper.Paywall
 import app.pauca.helper.RatePrompt
 import app.pauca.helper.hasBeenHours
 import app.pauca.helper.isDefaultLauncher
@@ -53,12 +55,14 @@ import app.pauca.helper.showLauncherSelector
 import app.pauca.helper.showMessageDialog
 import app.pauca.helper.showToast
 import app.pauca.ui.PauseView
-import app.pauca.ui.WelcomeView
+import app.pauca.ui.PaywallView
+import app.pauca.ui.TourView
+import app.pauca.ui.OnboardingView
 import app.pauca.ui.Wallpaper
 import app.pauca.ui.forScreens
 import java.util.Locale
 
-private const val WELCOME_PAGE = "welcome_page"
+private const val ONBOARDING_STATE = "onboarding_state"
 
 class MainActivity : AppCompatActivity() {
 
@@ -70,7 +74,8 @@ class MainActivity : AppCompatActivity() {
     private var launcherAppsCallback: LauncherApps.Callback? = null
     private var messageDialog: OlDialog? = null
     private var pauseView: PauseView? = null
-    private var welcomeView: WelcomeView? = null
+    private var onboardingView: OnboardingView? = null
+    private var paywallView: PaywallView? = null
 
     /**
      * Uma tela abriu outro app de propósito (ex.: o seletor de fotos) e espera a resposta:
@@ -83,9 +88,17 @@ class MainActivity : AppCompatActivity() {
     /** O tema desenhado agora; com o tema automático, muda quando a hora vira. */
     private var shownPaletteId = ""
     private val themeCheck = Runnable { checkAutoTheme() }
-    private val askReview = Runnable {
-        if (welcomeView == null && pauseView == null && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
-            RatePrompt.askInApp(this)
+    private val promptCheck = Runnable {
+        // Nada por cima do tour da tela inicial (ele vive na HomeFragment)
+        val tourOpen = findViewById<ViewGroup>(android.R.id.content).let { c -> (0 until c.childCount).any { c.getChildAt(it) is TourView } }
+        if (onboardingView == null && pauseView == null && paywallView == null && !tourOpen &&
+            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        ) {
+            if (prefs.pauseOn && prefs.pauseSuggest && !prefs.notificationAsked) {
+                prefs.notificationAsked = true
+                requestNotificationPermission()
+            } else if (Paywall.isDue(this)) showPaywall() else RatePrompt.askInApp(this)
+        }
     }
 
     override fun attachBaseContext(context: Context) {
@@ -119,9 +132,13 @@ class MainActivity : AppCompatActivity() {
 
         val onBackPressedCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                // Voltar nas boas-vindas: página anterior, ou fecha na primeira
-                welcomeView?.let {
-                    if (!it.back()) closeWelcome()
+                // No onboarding, voltar é página anterior e nunca sai dele
+                onboardingView?.let {
+                    it.back()
+                    return
+                }
+                if (paywallView != null) {
+                    closePaywall()
                     return
                 }
                 // Voltar na pausa é "Voltar" mesmo
@@ -142,10 +159,10 @@ class MainActivity : AppCompatActivity() {
             prefs.firstOpen = false
             prefs.firstOpenTime = System.currentTimeMillis()
             viewModel.setDefaultClockApp()
-            showWelcome()
+            showOnboarding()
         } else {
-            // No primeiro uso o app se recria logo (limpeza de cache); as boas-vindas voltam na mesma página
-            savedInstanceState?.getInt(WELCOME_PAGE, -1)?.takeIf { it >= 0 }?.let { showWelcome(it) }
+            // No primeiro uso o app se recria logo (limpeza de cache); o onboarding volta na mesma página
+            savedInstanceState?.getBundle(ONBOARDING_STATE)?.let { showOnboarding(it) }
         }
 
         initObservers(viewModel)
@@ -204,9 +221,9 @@ class MainActivity : AppCompatActivity() {
         // pessoa já tenha aberto outro app (quem fecha em loop cai logo no primeiro desenho)
         stableHandler.removeCallbacks(markStable)
         stableHandler.postDelayed(markStable, CrashGuard.STABLE_MS)
-        // Uma semana depois de instalar, a avaliação da Play aparece uma vez, sem cobrir a volta para casa
-        window.decorView.removeCallbacks(askReview)
-        window.decorView.postDelayed(askReview, 1500)
+        // Pauca: pede a notificação da sugestão de pausa uma vez. Lite: o convite para o Pauca; senão, a avaliação da Play (uma semana depois de instalar)
+        window.decorView.removeCallbacks(promptCheck)
+        window.decorView.postDelayed(promptCheck, 1500)
         checkAutoTheme()
     }
 
@@ -348,28 +365,45 @@ class MainActivity : AppCompatActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        welcomeView?.let { outState.putInt(WELCOME_PAGE, it.page) }
+        onboardingView?.let { outState.putBundle(ONBOARDING_STATE, it.saveState()) }
     }
 
-    private fun showWelcome(page: Int = 0) {
-        val view = WelcomeView(
+    private fun showOnboarding(state: Bundle? = null) {
+        val view = OnboardingView(
             this, prefs.palette.forScreens,
-            onSetHome = {
-                closeWelcome()
-                viewModel.resetLauncherLiveData.call()
+            onDone = {
+                onboardingView = null
+                // Mesmo caminho do antigo "definir como tela inicial", se ainda não for a padrão
+                if (!isDefaultLauncher()) viewModel.resetLauncherLiveData.call()
             },
-            onSkip = { closeWelcome() },
         )
-        welcomeView = view
-        if (page > 0) view.show(page)
+        onboardingView = view
+        state?.let { view.restoreState(it) }
         findViewById<ViewGroup>(android.R.id.content).addView(
             view, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         )
     }
 
-    private fun closeWelcome() {
-        welcomeView?.dismiss()
-        welcomeView = null
+    fun showPaywall() {
+        if (paywallView != null) return
+        val view = PaywallView(
+            this, prefs.palette.forScreens,
+            onBuy = {
+                Edition.openStore(this, Edition.FULL_PACKAGE)
+                closePaywall()
+            },
+            onClose = { closePaywall() },
+        )
+        paywallView = view
+        findViewById<ViewGroup>(android.R.id.content).addView(
+            view, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        )
+        Paywall.markShown(this)
+    }
+
+    private fun closePaywall() {
+        paywallView?.dismiss()
+        paywallView = null
     }
 
     private fun closePause() {

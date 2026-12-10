@@ -438,6 +438,8 @@ class HomeFragment : BaseFragment() {
     private fun startTour() {
         if (_binding == null || tour != null || !isResumed) return
         val content = requireActivity().findViewById<ViewGroup>(android.R.id.content) ?: return
+        // Durante o onboarding, o tour espera a próxima volta à tela inicial
+        if ((0 until content.childCount).any { content.getChildAt(it) is OnboardingView }) return
         binding.scroll.scrollTo(0, 0)
         val newTour = TourView(requireContext(), prefs.palette, tourSteps()) {
             prefs.tutorialDone = true

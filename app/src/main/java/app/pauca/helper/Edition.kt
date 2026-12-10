@@ -2,10 +2,11 @@ package app.pauca.helper
 
 import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
 import app.pauca.BuildConfig
-import app.pauca.R
+import app.pauca.MainActivity
 import app.pauca.data.Accent
 import app.pauca.data.Palette
 
@@ -38,13 +39,10 @@ object Edition {
         get() = BuildConfig.APPLICATION_ID.replaceFirst(FULL_PACKAGE, "$FULL_PACKAGE.lite")
 
     /** Convite para a versão completa, mostrado ao tocar em algo que é só do Pauca. */
-    fun showUpsell(context: Context, onShow: (OlDialog) -> Unit = { it.show() }) {
-        onShow(context.createDialog(
-            title = R.string.full_title,
-            message = R.string.full_message,
-            action = R.string.full_action,
-            onAction = { openStore(context, FULL_PACKAGE) },
-        ))
+    fun showUpsell(context: Context) {
+        var c = context
+        while (c is ContextWrapper && c !is MainActivity) c = c.baseContext
+        (c as? MainActivity)?.showPaywall()
     }
 
     /** A página de um app na Play Store (no app da loja, ou no navegador se ela não existir). */

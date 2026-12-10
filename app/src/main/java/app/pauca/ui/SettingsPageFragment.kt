@@ -96,7 +96,7 @@ class SettingsPageFragment : BaseFragment() {
         palette = prefs.palette.forScreens
         binding.root.applyScreenStyle(palette)
         ui = SettingsBuilder(requireContext(), binding.content, palette)
-        ui.onLocked = { Edition.showUpsell(requireContext()) { showDialog(it) } }
+        ui.onLocked = { Edition.showUpsell(requireContext()) }
 
         val title = when (page) {
             Constants.Page.APPEARANCE -> R.string.appearance
@@ -1094,6 +1094,15 @@ class SettingsPageFragment : BaseFragment() {
         ui.row(getString(R.string.about_license), subtitle = { getString(R.string.about_license_summary) }) {}
         ui.row(getString(R.string.about_fonts), subtitle = { getString(R.string.about_fonts_summary) }) {}
         ui.note(getString(R.string.about_privacy))
+        if (Edition.isLite) {
+            ui.section(null)
+            ui.toggle(
+                getString(R.string.paywall_setting),
+                subtitle = { getString(R.string.paywall_setting_summary) },
+                get = { !prefs.paywallOff },
+                set = { prefs.paywallOff = !it; true },
+            )
+        }
     }
 
     // Utilidades

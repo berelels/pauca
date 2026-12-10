@@ -36,6 +36,16 @@ class Prefs(context: Context) {
         get() = long("FIRST_OPEN_TIME", 0L)
         set(value) = put("FIRST_OPEN_TIME", value)
 
+    /** Meta de minutos a menos por dia, escolhida no onboarding; fica só no aparelho. */
+    var onboardingGoalMinutes: Int
+        get() = int("ONBOARDING_GOAL_MINUTES", 0)
+        set(value) = put("ONBOARDING_GOAL_MINUTES", value)
+
+    /** O que a pessoa espera do app, escrito no onboarding; fica só no aparelho. */
+    var onboardingHope: String
+        get() = string("ONBOARDING_HOPE")
+        set(value) = put("ONBOARDING_HOPE", value)
+
     var firstSettingsOpen: Boolean
         get() = bool("FIRST_SETTINGS_OPEN", true)
         set(value) = put("FIRST_SETTINGS_OPEN", value)
@@ -273,6 +283,21 @@ class Prefs(context: Context) {
         get() = bool("IN_APP_REVIEW_ASKED", false)
         set(value) = put("IN_APP_REVIEW_ASKED", value)
 
+    /** Quando o convite para o Pauca (Lite) pode aparecer de novo; 0 é "ainda não marcado". */
+    var paywallNextAt: Long
+        get() = long("PAYWALL_NEXT_AT", 0L)
+        set(value) = put("PAYWALL_NEXT_AT", value)
+
+    /** A pessoa desligou o convite periódico (o toque em algo do Pauca continua abrindo). */
+    var paywallOff: Boolean
+        get() = bool("PAYWALL_OFF", false)
+        set(value) = put("PAYWALL_OFF", value)
+
+    /** Quando apareceu o último convite ou pedido de avaliação, para nunca juntar dois no mesmo dia. */
+    var lastPromptAt: Long
+        get() = long("LAST_PROMPT_AT", 0L)
+        set(value) = put("LAST_PROMPT_AT", value)
+
     /** Volta fonte, peso e tamanho dos apps e do relógio ao padrão. */
     fun resetText() = prefs.edit(commit = true) {
         listOf("APP_FONT", "APP_WEIGHT", "APP_TEXT_SIZE", "CLOCK_FONT", "CLOCK_WEIGHT", "CLOCK_SIZE", "TEXT_SIZE_SCALE")
@@ -416,9 +441,15 @@ class Prefs(context: Context) {
 
     // Pausa para respirar (só no Pauca)
 
+    // Ligada por padrão no Pauca: sem apps escolhidos nada é pausado, só conta as aberturas e sugere
     var pauseOn: Boolean
-        get() = !Edition.isLite && bool("PAUSE_ON", false)
+        get() = !Edition.isLite && bool("PAUSE_ON", true)
         set(value) = put("PAUSE_ON", value)
+
+    /** O pedido da permissão de notificação (para a sugestão de pausa) já foi feito uma vez. */
+    var notificationAsked: Boolean
+        get() = bool("NOTIFICATION_ASKED", false)
+        set(value) = put("NOTIFICATION_ASKED", value)
 
     /** Pacotes que ganham a pausa. */
     var pauseApps: Set<String>
